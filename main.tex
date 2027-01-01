@@ -1,0 +1,600 @@
+%
+%Academic CV LaTeX Template
+% Author: Dubasi Pavan Kumar
+% LinkedIn: https://www.linkedin.com/in/im-pavankumar/
+% License: MIT
+%
+% For errors, suggestions, or improvements, please contact:
+% Email: pavankumard.pg19.ma@nitp.ac.in
+%
+
+
+
+\documentclass[a4paper,11pt]{article}
+
+% Package imports
+\usepackage{latexsym}
+\usepackage{xcolor}
+\usepackage{float}
+\usepackage{ragged2e}
+\usepackage[empty]{fullpage}
+\usepackage{wrapfig}
+\usepackage{lipsum}
+\usepackage{tabularx}
+\usepackage{titlesec}
+\usepackage{geometry}
+\usepackage{marvosym}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{multicol}
+\usepackage{graphicx}
+\usepackage{cfr-lm}
+\usepackage[T1]{fontenc}
+\usepackage{fontawesome5}
+
+% Color definitions
+\definecolor{darkblue}{RGB}{0,0,139}
+
+% Page layout
+\setlength{\multicolsep}{0pt} 
+\pagestyle{fancy}
+\fancyhf{} % clear all header and footer fields
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\geometry{left=1.4cm, top=0.8cm, right=1.2cm, bottom=1cm}
+\setlength{\footskip}{5pt} % Addressing fancyhdr warning
+
+% Hyperlink setup (moved after fancyhdr to address warning)
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=darkblue,
+    filecolor=darkblue,
+    urlcolor=darkblue,
+}
+
+% Custom box settings
+\usepackage[most]{tcolorbox}
+\tcbset{
+    frame code={},
+    center title,
+    left=0pt,
+    right=0pt,
+    top=0pt,
+    bottom=0pt,
+    colback=gray!20,
+    colframe=white,
+    width=\dimexpr\textwidth\relax,
+    enlarge left by=-2mm,
+    boxsep=4pt,
+    arc=0pt,outer arc=0pt,
+}
+
+% URL style
+\urlstyle{same}
+
+% Text alignment
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Section formatting
+\titleformat{\section}{
+  \vspace{-4pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-7pt}]
+
+% Custom commands
+\newcommand{\resumeItem}[2]{
+  \item{
+    \textbf{#1}{\hspace{0.5mm}#2 \vspace{-0.5mm}}
+  }
+}
+
+\newcommand{\resumePOR}[3]{
+\vspace{0.5mm}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+        \textbf{#1}\hspace{0.3mm}#2 & \textit{\small{#3}} 
+    \end{tabular*}
+    \vspace{-2mm}
+}
+
+\newcommand{\resumeSubheading}[4]{
+\vspace{0.5mm}\item
+    \begin{tabular*}{0.98\textwidth}[t]{l@{\extracolsep{\fill}}r}
+        \textbf{\small{#1}} & \textit{\footnotesize{#4}} \\
+        \textit{\footnotesize{#3}} &  \footnotesize{#2}\\
+    \end{tabular*}
+    \vspace{-2.4mm}
+}
+
+\newcommand{\resumeProject}[4]{
+\vspace{0.5mm}\item
+    \begin{tabular*}{0.98\textwidth}[t]{l@{\extracolsep{\fill}}r}
+        \textbf{#1} & \textit{\footnotesize{#3}} \\
+        \footnotesize{\textit{#2}} & \footnotesize{#4}
+    \end{tabular*}
+    \vspace{-2.4mm}
+}
+
+\newcommand{\resumeHonor}[2]{
+\vspace{0.5mm}\item
+    \begin{tabular*}{0.98\textwidth}[t]{l@{\extracolsep{\fill}}r}
+        \textbf{\small{#1}} & \textit{\footnotesize{#2}}
+    \end{tabular*}
+    \vspace{-2.4mm}
+}
+
+\newcommand{\resumeSubItem}[2]{\resumeItem{#1}{#2}\vspace{-4pt}}
+
+\renewcommand{\labelitemi}{$\vcenter{\hbox{\tiny$\bullet$}}$}
+\renewcommand{\labelitemii}{$\vcenter{\hbox{\tiny$\circ$}}$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=*,labelsep=1mm]}
+\newcommand{\resumeHeadingSkillStart}{\begin{itemize}[leftmargin=*,itemsep=1.7mm, rightmargin=2ex]}
+\newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=*,labelsep=1mm,itemsep=0.5mm]\footnotesize}
+
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}\vspace{2mm}}
+\newcommand{\resumeHeadingSkillEnd}{\end{itemize}\vspace{-2mm}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-2mm}}
+\newcommand{\cvsection}[1]{%
+\vspace{2mm}
+\begin{tcolorbox}
+    \textbf{\large #1}
+\end{tcolorbox}
+    \vspace{-4mm}
+}
+
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}%
+\newcolumntype{R}{>{\raggedleft\arraybackslash}X}%
+\newcolumntype{C}{>{\centering\arraybackslash}X}%
+
+% Commands for icon sizing and positioning
+\newcommand{\socialicon}[1]{\raisebox{-0.05em}{\resizebox{!}{1em}{#1}}}
+\newcommand{\ieeeicon}[1]{\raisebox{-0.3em}{\resizebox{!}{1.3em}{#1}}}
+
+% Font options
+\newcommand{\headerfonti}{\fontfamily{phv}\selectfont} % Helvetica-like (similar to Arial/Calibri)
+\newcommand{\headerfontii}{\fontfamily{ptm}\selectfont} % Times-like (similar to Times New Roman)
+\newcommand{\headerfontiii}{\fontfamily{ppl}\selectfont} % Palatino (elegant serif)
+\newcommand{\headerfontiv}{\fontfamily{pbk}\selectfont} % Bookman (readable serif)
+\newcommand{\headerfontv}{\fontfamily{pag}\selectfont} % Avant Garde-like (similar to Trebuchet MS)
+\newcommand{\headerfontvi}{\fontfamily{cmss}\selectfont} % Computer Modern Sans Serif
+\newcommand{\headerfontvii}{\fontfamily{qhv}\selectfont} % Quasi-Helvetica (another Arial/Calibri alternative)
+\newcommand{\headerfontviii}{\fontfamily{qpl}\selectfont} % Quasi-Palatino (another elegant serif option)
+\newcommand{\headerfontix}{\fontfamily{qtm}\selectfont} % Quasi-Times (another Times New Roman alternative)
+\newcommand{\headerfontx}{\fontfamily{bch}\selectfont} % Charter (clean serif font)
+
+\newcommand{\paper}[1]{%
+  {\scriptsize\textit{\color{orange}{[#1]}}}%
+}
+
+\newcommand{\citedby}[1]{%
+  \mbox{\scriptsize\textcolor{black!65}{#1 citations}}%
+}
+
+\newcommand{\publishat}[1]{%
+  {In \textit{\color{orange}#1}}%
+}
+
+\begin{document}
+\headerfontiii
+
+% Header
+\begin{center}
+    {\Large\textbf{Shu-wen Yang}}
+\end{center}
+\vspace{-4mm}
+
+\begin{center}
+    \footnotesize{
+    (US) +1-408-549-4174 | (TW) +886-921205340 | leo19941227@gmail.com | \href{https://leo19941227.github.io/}{Personal Page} | \href{https://scholar.google.com/citations?user=R1mNI8QAAAAJ&hl=en}{Google Scholar}
+    }
+\end{center}
+
+% \vspace{-6mm}
+% \begin{center}
+%     \small{Your City, Your State - Your ZIP, Your Country}
+% \end{center}
+
+\vspace{-4mm}
+
+\section{\textbf{\small{Education}}}
+\vspace{-0.4mm}
+\resumeSubHeadingListStart
+
+\resumeSubheading
+{National Taiwan University}{Taipei, Taiwan}
+{Ph.D. in Computer Science, EECS College}{Sep. 2019 - Mar. 2026}
+\resumeItemListStart
+\item \textbf{Advisor:} Prof. Hung-yi Lee \& Prof. Lin-shan Lee
+\item \textbf{Thesis:} Toward Universal Audio Foundation Models: Understanding, Generation, and Interaction Capabilities
+\item \textbf{Research Interests:} speech Self-Supervised Learning (SSL), speech/text multimodal Large Langauge Models (LLMs), benchmark, foundation models, post-training, automatic judge
+\resumeItemListEnd
+
+\resumeSubHeadingListEnd
+\vspace{-6mm}
+
+
+\section{\textbf{\small{Research Experience}}}
+\vspace{-0.4mm}
+  \resumeSubHeadingListStart
+
+  \resumeSubheading
+      {{ByteDance Seed}}{San Jose, USA}
+      {Staff Research Scientist (Manager: Dr. Lu Lu, Dr. Yuxuan Wang, Dr. Yonghui Wu)}{Jul. 2026 - Present}
+      \resumeItemListStart
+        \item \textbf{Multimodal verification}: AudioLLM-as-a-Judge for full-duplex speech interaction naturalness. Achieve over 75\% F1 and 68 spearman rank correlation with human judgment. Enable large-scale RL for production-level full-duplex speech LLM without labeled data.
+        \item \textbf{Full-duplex voice agent}: AudioLLM-as-an-OS for agentic voice-based operating system on AR glasses.
+      \resumeItemListEnd
+
+  \resumeSubheading
+      {{Google}}{Remote}
+      {Ph.D. Fellow (Mentor: Dr. Michiel Bacchiani, \href{https://research.google/programs-and-events/phd-fellowship/recipients/?filtertab=2024}{2024 Fellowship Announcement in Speech Processing})}{Sep. 2024 - Sep. 2025}
+      \resumeItemListStart
+        \item \textbf{Agentic audio LLM}: Propose agentic tool-use to add low-level acoustic analysis into speech LLMs' reasoning path, providing grounding and avoid hallucination~\paper{submit to Neurips'26}.
+      \resumeItemListEnd 
+
+  \resumeSubheading
+      {{ByteDance Seed}}{San Jose, USA}
+      {Research Scientist Intern (Mentor: Dr. Lu Lu, Dr. Yuxuan Wang, Dr. Yonghui Wu)}{Mar. 2025 - Jun. 2025}
+      \resumeItemListStart
+        \item \textbf{Audio LLM}: Enable paralinguistic-aware dialogue in speech-to-speech LLMs (tone-appropriate responses conditioned on the user's content and tone) with the speech-to-speech judge and RL, outperforming SFT by over 10\% human MOS on the proposed benchmark~\paper{ICLR'26}.
+      \resumeItemListEnd
+
+  \vspace{-5pt}
+  \resumeSubheading
+      {{Amazon}}{Bellevue, USA}
+      {Applied Scientist Intern (Mentor: Dr. Chieh-Chi Kao, Dr. Qingming Tang)}{Jul. 2024 - Nov. 2024}
+      \resumeItemListStart
+        \item \textbf{Audio LM without a discrete codebook}: Continuous audio language modeling with masked next-token diffusion (MNTP), achieving a 40\% improvement over discrete LMs such as AudioGen on audio and VALL-E on speech~\paper{ICML'25a}.
+        
+        \item \textbf{IMPACT}: Introducing diffusion heads into audio masked generative models, achieving SOTA audio generation on AudioCaps in both generation quality and inference speed~\paper{ICML'25b}.
+      \resumeItemListEnd 
+
+  \vspace{-5pt}
+  \resumeSubheading
+    {Johns Hopkins University}{Baltimore, USA}
+    {Visiting Researcher (Mentor: Prof. Sanjeev Khudanpur)}{Jun. 2022 - Aug. 2022}
+    \resumeItemListStart
+      \item Organize a challenge for the speech SSL models' generalizability and efficiency, receiving 15+ submissions~\paper{SLT'22}.
+      \item \textbf{S3PRL speech SSL toolkit}: Led the development and release the S3PRL open-source software, now has 2500+ stars on Github and used by 180+ softwares including ESPNet. (\href{https://github.com/s3prl/s3prl}{https://github.com/s3prl/s3prl})
+      \begin{enumerate}
+          \item Provides the recipes to pre-train speech SSL models from scratch including Mockingjay, APC, HuBERT and DistilHuBERT.
+          \item The most comprehensive library for speech SSL pre-trained models (40+ models).
+          % \item Supports the standard benchmark tools for speech SSL (SUPERB Benchmark).
+      \end{enumerate}
+    \resumeItemListEnd
+
+
+  \vspace{-5pt}
+  \resumeSubheading
+    {Meta}{Remote}
+    {Industrial Cooperation (Mentor: Dr. Abdelrahman Mohamed, Prof. Shinji Watanabe)}{Jan. 2021 - May. 2022}
+\resumeItemListStart
+        \item First author of \textbf{Speech processing Universal PERformance Benchmark (SUPERB)}, now adopted by 150+ institutions including Meta, Microsoft, MIT and CMU.
+        \begin{enumerate}
+            \item Led the SUPERB benchmark, the first universal evaluation for speech SSL encoders covering 10 discriminative tasks including ASR, speaker verification, intent recognition, and emotion recognition. Discover strong generalizability of SSL encoders which surpasses task-specific arts~\mbox{\paper{Interspeech'21}\enspace\href{https://scholar.google.com/scholar?cites=15094361463585142490,12343454135073763719,2901067300190567108,5497888426208503017}{\citedby{1,675}}}.
+            
+            \item Led the evaluation of the semantic and generative capabilities of speech SSL encoders, covering speech translation, voice conversion, speech enhancement and source separation~\mbox{\paper{ACL'22}\enspace\href{https://scholar.google.com/scholar?cites=10826307053486010524,4714000309932749846}{\citedby{174}}}.
+
+            \item Propose a zero-shot method to decrease the stride size of SSL encoders and get fine-grained representation for improving generative capabilities on speech enhancement and source separation~\mbox{\paper{ICASSP'22}\enspace\href{https://scholar.google.com/scholar?cites=12588690784826405664}{\citedby{123}}}.
+
+            \item Discover the speaker-invariant content representation in SSL encoders, and achieve voice conversion SOTA~\mbox{\paper{TASLP'24}\enspace\href{https://scholar.google.com/scholar?cites=10849850645889198582}{\citedby{110}}}.
+
+        \end{enumerate}
+    \resumeItemListEnd
+
+  \vspace{-5pt}
+  \resumeSubheading
+      {{National Taiwan University}}{Taipei, Taiwan}
+      {Graduate Researcher (Mentor: Prof. Hung-yi Lee, Prof. Lin-shan Lee)}{Sep. 2019 - Mar. 2026}
+      \resumeItemListStart        
+        \item \textbf{Dynamic-SUPERB}: Propose a instruction-following universal benchmark for Speech LLMs, scaling to 180+ tasks~\paper{ICLR'25}
+
+    
+
+        \item \textbf{S3PRL-VC}: Release a SSL-based voice conversion toolkit~\paper{ICASSP'22}
+
+        \item \textbf{DistilHuBERT}: Propose the first distillation method for efficient speech SSL~\mbox{\paper{ICASSP'22}\enspace\href{https://scholar.google.com/scholar?cites=13575293395778238115}{\citedby{294}}}.
+
+        \item \textbf{Mockingjay}: Propose one of the earliest BERT-style speech SSL pre-training~\mbox{\paper{ICASSP'20}\enspace\href{https://scholar.google.com/scholar?cites=4466401828749761520}{\citedby{526}}}.
+
+        \item Analyze and interpret the functionalities of self-attention patterns in speech SSL encoders, and propose pruning technique to refine representation and improve inference speed~\paper{Interspeech'20}.
+
+      \resumeItemListEnd
+
+
+  \resumeSubHeadingListEnd
+\vspace{-6mm}
+
+
+
+
+% \section{\textbf{Academic Services}}
+% \vspace{-0.4mm}
+% \resumeSubHeadingListStart
+
+% \resumeHonor
+%   {Conference Tutorial Speaker}
+%   {}
+% \resumeItemListStart
+%   \item The tutorial speaker of \textbf{ICASSP 2022}, \textbf{NAACL 2022}, \textbf{Interspeech 2022}, on speech SSL and the S3PRL toolkit.
+% \resumeItemListEnd
+
+% \resumeHonor
+%   {Workshop \& Challenge Co-organizer}
+%   {}
+% \resumeItemListStart
+%   \item Co-organize the \textbf{SUPERB Challenge @ IEEE SLT 2022}
+%   \item Co-organize the \textbf{SPARKS Workshop @ IEEE ASRU 2023}
+% \resumeItemListEnd
+
+
+% \resumeHonor
+%   { Conference \& Journal Reviewer}
+%   {}
+% \resumeItemListStart
+%   \item ICLR, ICML, ARR, TASLP, J-STSP, Speech Communication, ICASSP, Interspeech, ASRU, SLT
+% \resumeItemListEnd
+
+% \resumeSubHeadingListEnd
+
+% \section{\textbf{\small{Honors and Awards}}}
+% \vspace{1mm}
+% \begin{enumerate}[leftmargin=*, labelsep=0.5em, align=left, widest={[\textbf{S.1}]}, itemindent=0em]
+%     \item \textbf{Google Ph.D. Fellow (2024)}: Awarded to 5 recipients in speech processing worldwide with 10,000 USD and an one year mentorship.
+%     \item \textbf{IEEE ASRU Best Reviewer Award (2023)}: Top 3\% reviewers among 414 reviewers from academia and industry.
+%     \item \textbf{Foxconn Technology Award (2023)}: 8,000 USD for 22 winners from Taiwan.
+%     \item \textbf{Advanced Speech Technologies Award (2020 \& 2021)}: 16,000 USD per-student for 4 winners from NTU.
+% \end{enumerate}
+
+
+
+\section{\textbf{\small{Academic Services}}}
+
+\resumeItemListStart
+  \item \textbf{Speaker:} Gave international talks at \textbf{ICASSP 2022}, \textbf{NAACL 2022}, \textbf{Interspeech 2022} on speech SSL and the S3PRL toolkit.
+  \item \textbf{Organizer:} Co-organized two events on speech foundation models.
+    \begin{itemize}
+      \item \textbf{SUPERB Challenge @ IEEE SLT 2022}
+      \item \textbf{SPARKS Workshop @ IEEE ASRU 2023}
+    \end{itemize}
+  \item \textbf{Reviewer:} ICLR, ICML, ARR, ACL, NAACL, EMNLP, TASLP, J-STSP, Speech Communication, ICASSP, Interspeech, ASRU, SLT
+\resumeItemListEnd
+
+
+\section{\textbf{\small{Honors \& Awards}}}
+
+\resumeItemListStart
+  \item \textbf{Google Ph.D. Fellow (2024)}: Awarded to 5 recipients in speech processing worldwide with 10,000 USD and 1-year mentorship.
+  \item \textbf{IEEE ASRU Best Reviewer Award (2023)}: Top 3\% reviewers among 414 reviewers from academia and industry.
+  \item \textbf{Foxconn Technology Award (2023)}: 8,000 USD for 22 winners from Taiwan.
+  \item \textbf{Advanced Speech Technologies Award (2020 \& 2021)}: 16,000 USD per-student for 4 winners from National Taiwan University.
+\resumeItemListEnd
+
+
+\vspace{-2mm}
+\section{\textbf{\small{Selected Publications}}}
+\begingroup
+\footnotesize
+\setlength{\baselineskip}{12pt}
+\noindent \textbf{3,500 total citations, h-index 17}\quad (\href{https://scholar.google.com/citations?user=R1mNI8QAAAAJ}{Google Scholar}, Dec.\ 31, 2026)\hfill
+\(^{*}\) Equal contribution.\quad \(^{\dagger}\) Corresponding author.\par
+\begin{enumerate}[
+  label=\arabic*., widest=12, leftmargin=*, labelsep=2mm,
+  topsep=2mm, itemsep=2.35mm, parsep=0pt, partopsep=0pt
+]
+  \item {\fontsize{9.5pt}{12pt}\selectfont \href{https://openreview.net/forum?id=CcmDDh070o}{\textbf{ParaS2S: Benchmarking and Aligning Spoken Language Models for Paralinguistic-aware Speech-to-Speech Interaction}}~\mbox{\paper{ICLR 2026}}\enspace\href{https://scholar.google.com/scholar?cites=3601033761577388188}{\mbox{\scriptsize\textcolor{black!65}{41 citations}}}\par}\nopagebreak\vspace{0.8pt}
+        \textbf{Shu-wen Yang}, Ming Tu, Andy T. Liu, Xinghua Qu, Hung-yi Lee, Lu Lu, Yuxuan Wang, Yonghui Wu.
+
+  \item {\fontsize{9.5pt}{12pt}\selectfont \href{https://arxiv.org/abs/2507.09834}{\textbf{Generative Audio Language Modeling with Continuous-valued Tokens and Masked Next-Token Prediction}}~\mbox{\paper{ICML 2025}}\enspace\href{https://scholar.google.com/scholar?cites=13158811821836456262}{\mbox{\scriptsize\textcolor{black!65}{14 citations}}}\par}\nopagebreak\vspace{0.8pt}
+        \textbf{Shu-wen Yang}, Byeonggeun Kim, Kuan-Po Huang, Qingming Tang, Huy Phan, Bo-Ru Lu, Harsha Sundar, Shalini Ghosh, Hung-yi Lee, Chieh-Chi Kao, Chao Wang.
+
+  \item {\fontsize{9.5pt}{12pt}\selectfont \href{https://arxiv.org/abs/2105.01051}{\textbf{SUPERB: Speech processing Universal PERformance Benchmark}}~\mbox{\paper{Interspeech 2021}}\enspace\href{https://scholar.google.com/scholar?cites=15094361463585142490,12343454135073763719,2901067300190567108,5497888426208503017}{\mbox{\scriptsize\textcolor{black!65}{1,675 citations}}}\par}\nopagebreak\vspace{0.8pt}
+        \textbf{Shu-wen Yang}, Po-Han Chi, Yung-Sung Chuang, Cheng-I Jeff Lai, Kushal Lakhotia, Yist Y. Lin, Andy T. Liu, Jiatong Shi, Xuankai Chang, Guan-Ting Lin, Tzu-Hsien Huang, Wei-Cheng Tseng, Ko-tik Lee, Da-Rong Liu, Zili Huang, Shuyan Dong, Shang-Wen Li, Shinji Watanabe, Abdelrahman Mohamed, Hung-yi Lee.
+
+  \item {\fontsize{9.5pt}{12pt}\selectfont \href{https://arxiv.org/abs/2203.06849}{\textbf{SUPERB-SG: Enhanced Speech processing Universal PERformance Benchmark for Semantic and Generative Capabilities}}~\mbox{\paper{ACL 2022}}\enspace\href{https://scholar.google.com/scholar?cites=10826307053486010524,4714000309932749846}{\mbox{\scriptsize\textcolor{black!65}{174 citations}}}\par}\nopagebreak\vspace{0.8pt}
+        Sean Tsai$^*$, Heng-Jui Chang$^*$, Wenchin Huang$^*$, Zili Huang$^*$, Kushal Lakhotia$^*$, \textbf{Shu-wen Yang$^\dagger$}, Annie Dong, Andy T. Liu, Cheng-I Lai, Jiatong Shi, Xuankai Chang, Phil Hall, Hsuan-Jui Chen, Shang-Wen Li, Shinji Watanabe, Abdelrahman Mohamed, Hung-yi Lee$^\dagger$.
+
+  \item {\fontsize{9.5pt}{12pt}\selectfont \href{https://arxiv.org/abs/2404.09385}{\textbf{A Large-Scale Evaluation of Speech Foundation Models}}~\mbox{\paper{IEEE/ACM TASLP 2024}}\enspace\href{https://scholar.google.com/scholar?cites=10849850645889198582}{\mbox{\scriptsize\textcolor{black!65}{110 citations}}}\par}\nopagebreak\vspace{0.8pt}
+        \textbf{Shu-wen Yang}, Heng-Jui Chang, Zili Huang, Andy T. Liu, Cheng-I Lai, Haibin Wu, Jiatong Shi, Xuankai Chang, Hsiang-Sheng Tsai, Wen-Chin Huang, Tzu-hsun Feng, Po-Han Chi, Yist Y. Lin, Yung-Sung Chuang, Tzu-Hsien Huang, Wei-Cheng Tseng, Kushal Lakhotia, Shang-Wen Li, Abdelrahman Mohamed, Shinji Watanabe, Hung-yi Lee.
+
+  \item {\fontsize{9.5pt}{12pt}\selectfont \href{https://arxiv.org/abs/2006.03265}{\textbf{Understanding Self-attention of Self-Supervised Audio Transformers}}~\mbox{\paper{Interspeech 2020}}\enspace\href{https://scholar.google.com/scholar?cites=932660690112732212}{\mbox{\scriptsize\textcolor{black!65}{50 citations}}}\par}\nopagebreak\vspace{0.8pt}
+        \textbf{Shu-wen Yang}, Andy T. Liu, Hung-yi Lee.
+
+  \item {\fontsize{9.5pt}{12pt}\selectfont \href{https://arxiv.org/abs/2506.00736}{\textbf{IMPACT: Iterative Mask-based Parallel Decoding for Text-to-Audio Generation with Diffusion Modeling}}~\mbox{\paper{ICML 2025}}\enspace\href{https://scholar.google.com/scholar?cites=5993368626077101295}{\mbox{\scriptsize\textcolor{black!65}{14 citations}}}\par}\nopagebreak\vspace{0.8pt}
+        Kuan-Po Huang, \textbf{Shu-wen Yang}, Huy Phan, Bo-Ru Lu, Byeonggeun Kim, Sashank Macha, Qingming Tang, Shalini Ghosh, Hung-yi Lee, Chieh-Chi Kao, Chao Wang.
+
+  \item {\fontsize{9.5pt}{12pt}\selectfont \href{https://arxiv.org/abs/1910.12638}{\textbf{Mockingjay: Unsupervised Speech Representation Learning with Deep Bidirectional Transformer Encoders}}~\mbox{\paper{ICASSP 2020}}\enspace\href{https://scholar.google.com/scholar?cites=4466401828749761520}{\mbox{\scriptsize\textcolor{black!65}{526 citations}}}\par}\nopagebreak\vspace{0.8pt}
+        Andy T. Liu, \textbf{Shu-wen Yang}, Po-Han Chi, Po-chun Hsu, Hung-yi Lee.
+
+  \item {\fontsize{9.5pt}{12pt}\selectfont \href{https://arxiv.org/abs/2110.01900}{\textbf{DistilHuBERT: Speech Representation Learning by Layer-wise Distillation of Hidden-unit BERT}}~\mbox{\paper{ICASSP 2022}}\enspace\href{https://scholar.google.com/scholar?cites=13575293395778238115}{\mbox{\scriptsize\textcolor{black!65}{294 citations}}}\par}\nopagebreak\vspace{0.8pt}
+        Heng-Jui Chang, \textbf{Shu-wen Yang}, Hung-yi Lee.
+
+  \item {\fontsize{9.5pt}{12pt}\selectfont \href{https://arxiv.org/abs/2411.05361}{\textbf{Dynamic-superb phase-2: A collaboratively expanding benchmark for measuring the capabilities of spoken language models with 180 tasks}}~\mbox{\paper{ICLR 2025}}\enspace\href{https://scholar.google.com/scholar?cites=616954301109032013}{\mbox{\scriptsize\textcolor{black!65}{87 citations}}}\par}\nopagebreak\vspace{0.8pt}
+        Chien-yu Huang, Wei-Chih Chen, \textbf{Shu-wen Yang}, Andy T. Liu, Chen-An Li, Yu-Xiang Lin, Wei-Cheng Tseng et al.
+
+  \item {\fontsize{9.5pt}{12pt}\selectfont \href{https://arxiv.org/abs/2110.06280}{\textbf{S3PRL-VC: Open-source Voice Conversion Framework with Self-supervised Speech Representations}}~\mbox{\paper{ICASSP 2022}}\enspace\href{https://scholar.google.com/scholar?cites=8393223351930105811}{\mbox{\scriptsize\textcolor{black!65}{63 citations}}}\par}\nopagebreak\vspace{0.8pt}
+        Wen-Chin Huang, \textbf{Shu-wen Yang}, Tomoki Hayashi, Hung-yi Lee, Shinji Watanabe, Tomoki Toda.
+
+  \item {\fontsize{9.5pt}{12pt}\selectfont \href{https://arxiv.org/abs/2207.04356}{\textbf{A Comparative Study of Self-supervised Speech Representation Based Voice Conversion}}~\mbox{\paper{IEEE JSTSP 2022}}\enspace\href{https://scholar.google.com/scholar?cites=14872728759767095057}{\mbox{\scriptsize\textcolor{black!65}{37 citations}}}\par}\nopagebreak\vspace{0.8pt}
+        Wen-Chin Huang, \textbf{Shu-wen Yang}, Tomoki Hayashi, Tomoki Toda.
+\end{enumerate}
+\endgroup
+% \section{\textbf{Selected Publications} \hfill {\normalfont \footnotesize \textit{See \href{https://scholar.google.com/citations?user=R1mNI8QAAAAJ&hl=en}{Google Scholar} for the full list. $^*$equal contribution. $^\dagger$corresponding author.}}}
+% \vspace{0.2mm}
+% \small{
+% \begin{enumerate}[leftmargin=*, labelsep=0.5em, align=left, widest={[\textbf{S.1}]}, itemindent=0em]
+
+% \item \textbf{Shu-wen Yang}, Ming Tu, Andy T. Liu, Xinghua Qu, Hung-yi Lee, Lu Lu, Yuxuan Wang, Yonghui Wu. \href{https://openreview.net/forum?id=CcmDDh070o}{\textbf{ParaS2S: Benchmarking and Aligning Spoken Language Models for Paralinguistic-aware Speech-to-Speech Interaction}}. \publishat{ICLR 2026}
+
+% \item \textbf{Shu-wen Yang}, Byeonggeun Kim, Kuan-Po Huang, Qingming Tang, Huy Phan, Bo-Ru Lu, Harsha Sundar, Shalini
+% Ghosh, Hung-yi Lee, Chieh-Chi Kao, Chao Wang. \href{https://arxiv.org/abs/2507.09834}{\textbf{Generative Audio Language Modeling with Continuous-valued Tokens and
+% Masked Next-Token Prediction}}. \publishat{ICML 2025}
+
+% \item \textbf{Shu-wen Yang}, Po-Han Chi, Yung-Sung Chuang, Cheng-I Jeff Lai, Kushal Lakhotia, Yist Y. Lin, Andy T. Liu, Jiatong Shi, Xuankai Chang, Guan-Ting Lin, Tzu-Hsien Huang, Wei-Cheng Tseng, Ko-tik Lee, Da-Rong Liu, Zili Huang, Shuyan Dong, Shang-Wen Li, Shinji Watanabe, Abdelrahman Mohamed, Hung-yi Lee. \href{https://arxiv.org/abs/2105.01051}{\textbf{SUPERB: Speech processing Universal PERformance Benchmark}}. \publishat{Interspeech 2021}
+
+% \item Sean Tsai$^*$, Heng-Jui Chang$^*$, Wenchin Huang$^*$, Zili Huang$^*$, Kushal Lakhotia$^*$, \textbf{Shu-wen Yang$^\dagger$}, Annie Dong, Andy T. Liu, Cheng-I Lai, Jiatong Shi, Xuankai Chang, Phil Hall, Hsuan-Jui Chen, Shang-Wen Li, Shinji Watanabe, Abdelrahman Mohamed, Hung-yi Lee$^\dagger$. \href{https://arxiv.org/abs/2203.06849}{\textbf{SUPERB-SG: Enhanced Speech processing Universal PERformance Benchmark for Semantic and Generative Capabilities}}. \publishat{ACL 2022}
+
+% \item \textbf{Shu-wen Yang}, Heng-Jui Chang, Zili Huang, Andy T. Liu, Cheng-I Lai, Haibin Wu, Jiatong Shi, Xuankai Chang, Hsiang-Sheng Tsai, Wen-Chin Huang, Tzu-hsun Feng, Po-Han Chi, Yist Y. Lin, Yung-Sung Chuang, Tzu-Hsien Huang, Wei-Cheng Tseng, Kushal Lakhotia, Shang-Wen Li, Abdelrahman Mohamed, Shinji Watanabe, Hung-yi Lee. \href{https://arxiv.org/abs/2404.09385}{\textbf{A Large-Scale Evaluation of Speech Foundation Models}}. \publishat{IEEE/ACM TASLP 2024}
+
+% \item \textbf{Shu-wen Yang}, Andy T. Liu, Hung-yi Lee. \href{https://arxiv.org/abs/2006.03265}{\textbf{Understanding Self-attention of Self-Supervised Audio Transformers}}. \publishat{Interspeech 2020}
+
+% \item Kuan-Po Huang, \textbf{Shu-wen Yang}, Huy Phan, Bo-Ru Lu, Byeonggeun Kim, Sashank Macha, Qingming Tang, Shalini Ghosh, Hung-yi Lee, Chieh-Chi Kao, Chao Wang. \href{https://arxiv.org/abs/2506.00736}{\textbf{IMPACT: Iterative Mask-based Parallel Decoding for Text-to-Audio Generation with Diffusion Modeling}}. \publishat{ICML 2025}
+
+% \item Andy T. Liu, \textbf{Shu-wen Yang}, Po-Han Chi, Po-chun Hsu, Hung-yi Lee. \href{https://arxiv.org/abs/1910.12638}{\textbf{Mockingjay: Unsupervised Speech Representation Learning with Deep Bidirectional Transformer Encoders}}. \publishat{ICASSP 2020}
+
+% \item Heng-Jui Chang, \textbf{Shu-wen Yang}, Hung-yi Lee. \href{https://arxiv.org/abs/2110.01900}{\textbf{DistilHuBERT: Speech Representation Learning by Layer-wise Distillation of Hidden-unit BERT}}. \publishat{ICASSP 2022}
+
+% \item Chien-yu Huang, Wei-Chih Chen, \textbf{Shu-wen Yang}, Andy T. Liu, Chen-An Li, Yu-Xiang Lin, Wei-Cheng Tseng et al. \href{https://arxiv.org/abs/2411.05361}{\textbf{Dynamic-superb phase-2: A collaboratively expanding benchmark for measuring the capabilities of spoken language models with 180 tasks}}. \publishat{ICLR 2025}
+
+
+% \item Tzu-hsun Feng, Annie Dong, Ching-Feng Yeh, \textbf{Shu-wen Yang}, Tzu-Quan Lin, Jiatong Shi, Kai-Wei Chang, Zili Huang, Haibin Wu, Xuankai Chang, Shinji Watanabe, Abdelrahman Mohamed, Shang-Wen Li, Hung-yi Lee. \href{https://arxiv.org/abs/2210.08634}{\textbf{SUPERB @ SLT 2022: Challenge on Generalization and Efficiency of Self-Supervised Speech Representation Learning}}. In \textit{SLT 2022}
+
+% \item Wen-Chin Huang, \textbf{Shu-wen Yang}, Tomoki Hayashi, Tomoki Toda. \href{https://arxiv.org/abs/2207.04356}{\textbf{A Comparative Study of Self-Supervised Speech Representation Based Voice Conversion}}. In \textit{IEEE Journal of Selected Topics in Signal Processing 2022}
+
+% \item Wen-Chin Huang, \textbf{Shu-wen Yang}, Tomoki Hayashi, Hung-yi Lee, Shinji Watanabe, Tomoki Toda. \href{https://arxiv.org/abs/2110.06280}{\textbf{S3PRL-VC: Open-source Voice Conversion Framework with Self-Supervised Speech Representations}}. In \textit{ICASSP 2022}
+
+
+% \item Zili Huang, Shinji Watanabe, \textbf{Shu-wen Yang}, Paola Garcia, Sanjeev Khudanpur. \href{https://arxiv.org/abs/2203.07960}{\textbf{Investigating Self-Supervised Learning for Speech Enhancement and Separation}}. In \textit{ICASSP 2022}, \citedby{123}
+
+% \item Guan-Ting Lin, Yung-Sung Chuang, Ho-Lam Chung, \textbf{Shu-wen Yang}, Hsuan-Jui Chen, Shuyan Dong, Shang-Wen Li, Abdelrahman Mohamed, Hung-yi Lee, Lin-shan Lee. \href{https://arxiv.org/abs/2203.04911}{\textbf{DUAL: Discrete Spoken Unit Adaptive Learning for Textless Spoken Question Answering}}. In \textit{Interspeech 2022}
+
+% \item Xuankai Chang, Takashi Maekaku, Pengcheng Guo, Jing Shi, Yen-Ju Lu, Aswin Shanmugam Subramanian, Tianzi Wang, \textbf{Shu-wen Yang}, Yu Tsao, Hung-yi Lee, Shinji Watanabe. \href{https://arxiv.org/abs/2110.04590}{\textbf{An Exploration of Self-Supervised Pretrained Representations for End-to-End Speech Recognition}}. In \textit{ASRU 2021}, \citedby{106}
+
+
+% \end{enumerate}
+% }
+
+
+
+% \vspace{-6mm}
+% \section{\textbf{Leadership Experience}}
+% \vspace{-0.4mm}
+% \resumeSubHeadingListStart
+% \resumeProject
+%   {Leadership Role A}
+%   {Organization/Institution Name}
+%   {Month Year - Month Year}
+%   {{}[\href{https://organization-a-link.com}{\textcolor{darkblue}{\faIcon{globe}}}]}
+% \resumeItemListStart
+%   \item Key responsibility or achievement in this role
+%   \item Quantifiable impact or improvement made during tenure
+%   \item Initiative taken or project led
+% \resumeItemListEnd
+
+% \resumeProject
+%   {Leadership Role B}
+%   {Organization/Institution Name}
+%   {Month Year - Month Year}
+%   {{}[\href{https://organization-b-link.com}{\textcolor{darkblue}{\faIcon{globe}}}]}
+% \resumeItemListStart
+%   \item Key responsibility or achievement in this role
+%   \item Quantifiable impact or improvement made during tenure
+%   \item Initiative taken or project led
+% \resumeItemListEnd
+
+% \resumeSubHeadingListEnd
+
+% \vspace{-6mm}
+
+% \section{\textbf{Volunteer Experience}}
+% \vspace{-0.4mm}
+% \resumeSubHeadingListStart
+% \resumeProject
+%   {Volunteer Role A}
+%   {Organization Name}
+%   {Month Year - Month Year}
+%   {{}[\href{https://volunteer-org-a-link.com}{\textcolor{darkblue}{\faIcon{globe}}}]}
+% \resumeItemListStart
+%   \item Key responsibility or contribution in this role
+%   \item Impact of your volunteer work
+%   \item Skills developed or applied during this experience
+% \resumeItemListEnd
+
+% \resumeProject
+%   {Volunteer Role B}
+%   {Organization Name}
+%   {Month Year - Present}
+%   {{}[\href{https://volunteer-org-b-link.com}{\textcolor{darkblue}{\faIcon{globe}}}]}
+% \resumeItemListStart
+%   \item Key responsibility or contribution in this role
+%   \item Impact of your volunteer work
+%   \item Skills developed or applied during this experience
+% \resumeItemListEnd
+
+% \resumeSubHeadingListEnd
+% \vspace{-6mm}
+
+% \section{\textbf{Professional Memberships}}
+% \vspace{-0.4mm}
+% \resumeSubHeadingListStart
+% \resumePOR{Professional Organization A}
+%     {, Membership ID: XXXXXXXX}
+%     {Month Year - Present}
+% \resumePOR{Professional Organization B}
+%     {, \href{https://membership-certificate-link.com}{Membership ID: XXXXXXXX}}
+%     {Month Year - Present}
+% \resumePOR{Professional Organization C}
+%     {, \href{https://membership-certificate-link.com}{Membership ID: XXXXXXXX}}
+%     {Month Year - Present}
+
+% \resumeSubHeadingListEnd
+% \vspace{-6mm}
+
+% \section{\textbf{Certifications}}
+% \vspace{-0.2mm}
+% \resumeSubHeadingListStart
+% \resumePOR{}{\href{https://certification-link-a.com}{
+% \textbf{Certification A}
+% }}{Month Year}
+% \resumePOR{}{
+% \textbf{Certifying Body:} {{\href{https://certification-link-b.com}{Certification B}}}}{Month Year}
+% \resumePOR{}{
+% \textbf{Certifying Body:} {{\href{https://certification-link-c.com}{Certification C}}}}{Month Year}
+% \resumePOR{}{\href{https://certification-link-d.com}{
+% \textbf{Certification D}
+% }}{Month Year}
+
+% \resumeSubHeadingListEnd
+% \vspace{-6mm}
+
+% \section{\textbf{Additional Information}}
+% \vspace{-0.4mm}
+% \small{
+% \textbf{Languages:} Language A (Proficiency level), Language B (Proficiency level), Language C (Proficiency level)
+
+% \textbf{Interests:} Interest 1, Interest 2, Interest 3, Interest 4
+% }
+% \vspace{-4mm}
+
+
+% \section{\textbf{References}}
+% \vspace{-0.2mm}
+% \small{
+% \begin{enumerate}[leftmargin=*,labelsep=2mm]
+% \item \textbf{Reference Person 1}\\
+%    Job Title, Department\\
+%    Organization/Institution Name\\
+%    Email: email1@example.com\\
+%    Phone: +X-XXX-XXX-XXXX\\
+%    \textit{Relationship: [e.g., Thesis Advisor, Manager, etc.]}
+
+% \item \textbf{Reference Person 2}\\
+%    Job Title, Department\\
+%    Organization/Institution Name\\
+%    Email: email2@example.com\\
+%    Phone: +X-XXX-XXX-XXXX\\
+%    \textit{Relationship: [e.g., Project Supervisor, Colleague, etc.]}
+
+% \item \textbf{Reference Person 3}\\
+%    Job Title, Department\\
+%    Organization/Institution Name\\
+%    Email: email3@example.com\\
+%    Phone: +X-XXX-XXX-XXXX\\
+%    \textit{Relationship: [e.g., Mentor, Collaborator, etc.]}
+% \end{enumerate}
+% }
+
+\end{document}
